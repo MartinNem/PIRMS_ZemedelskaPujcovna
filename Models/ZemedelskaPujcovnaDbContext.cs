@@ -1,29 +1,20 @@
-using Microsoft.EntityFrameworkCore;
-
-namespace ZemedelskaPujcovna.Models
+protected override void OnModelCreating(ModelBuilder modelBuilder)
 {
-    public class ZemedelskaPujcovnaDbContext : DbContext
-    {
-        public ZemedelskaPujcovnaDbContext(DbContextOptions<ZemedelskaPujcovnaDbContext> options)
-            : base(options)
-        {
-        }
+    modelBuilder.Entity<Vypujcka>()
+        .HasOne(v => v.Stroj)
+        .WithMany(s => s.Vypujcky)
+        .HasForeignKey(v => v.StrojId)
+        .OnDelete(DeleteBehavior.Restrict);
 
-        public DbSet<Uzivatel> Uzivatele { get; set; }
-        public DbSet<Stroj> Stroje { get; set; }
-        public DbSet<Vypujcka> Vypujcky { get; set; }
+    modelBuilder.Entity<Vypujcka>()
+        .HasOne(v => v.Najemce)
+        .WithMany()
+        .HasForeignKey(v => v.NajemceId)
+        .OnDelete(DeleteBehavior.Restrict);
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<Vypujcka>()
-                .HasOne(v => v.Stroj)
-                .WithMany(s => s.Vypujcky)
-                .HasForeignKey(v => v.StrojId);
-
-            modelBuilder.Entity<Vypujcka>()
-                .HasOne(v => v.Uzivatel)
-                .WithMany(u => u.Vypujcky)
-                .HasForeignKey(v => v.UzivatelId);
-        }
-    }
+    modelBuilder.Entity<Vypujcka>()
+        .HasOne(v => v.Pronajimatel)
+        .WithMany()
+        .HasForeignKey(v => v.PronajimatelId)
+        .OnDelete(DeleteBehavior.Restrict);
 }

@@ -15,11 +15,19 @@ namespace ZemedelskaPujcovna.Models
         [ForeignKey("StrojId")]
         public Stroj? Stroj { get; set; }
 
+        // Kdo si techniku půjčuje
         [Required]
-        public int UzivatelId { get; set; }
+        public int NajemceId { get; set; }
 
-        [ForeignKey("UzivatelId")]
-        public Uzivatel? Uzivatel { get; set; }
+        [ForeignKey("NajemceId")]
+        public Uzivatel? Najemce { get; set; }
+
+        // Komu technika patří
+        [Required]
+        public int PronajimatelId { get; set; }
+
+        [ForeignKey("PronajimatelId")]
+        public Uzivatel? Pronajimatel { get; set; }
 
         [Required]
         public string Stav { get; set; } // "Zadost", "Aktivni", "Dokonceno", "Zamitnuto"
